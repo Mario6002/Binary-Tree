@@ -1,0 +1,122 @@
+class TreeNode:
+    def __init__(self, value):
+        self.value = value
+        self.left = None
+        self.right = None
+
+def insert_preorder(root, value):
+    
+    if root is None:
+        return TreeNode(value)
+    
+   
+    if root.left is None:
+        root.left = TreeNode(value)
+    elif root.right is None:
+        root.right = TreeNode(value)
+    else:
+        if root.left:
+            insert_preorder(root.left, value)
+        elif root.right:
+            insert_preorder(root.right, value)
+    
+    return root
+
+def insert_preorder_complete(root, value):
+   
+    if root is None:
+        return TreeNode(value)
+    
+    
+    def preorder_find_empty(node):
+        if node is None:
+            return None
+        
+        if node.left is None:
+            node.left = TreeNode(value)
+            return True
+        if node.right is None:
+            node.right = TreeNode(value)
+            return True
+        
+        if preorder_find_empty(node.left):
+            return True
+        
+        if preorder_find_empty(node.right):
+            return True
+        
+        return False
+    
+    preorder_find_empty(root)
+    return root
+
+def display_postorder(root):
+   
+    if root is None:
+        return
+    
+    display_postorder(root.left)
+    
+    display_postorder(root.right)
+    
+    print(root.value, end=" ")
+
+def build_initial_tree():
+    
+    root = TreeNode(1)
+    root.left = TreeNode(2)
+    root.right = TreeNode(3)
+    root.left.left = TreeNode(4)
+    root.left.right = TreeNode(5)
+    root.right.right = TreeNode(7)
+    return root
+
+def print_tree_structure(root, level=0, prefix="Root: "):
+    if root is not None:
+        print(" " * (level * 4) + prefix + str(root.value))
+        if root.left or root.right:
+            print_tree_structure(root.left, level + 1, "L--- ")
+            print_tree_structure(root.right, level + 1, "R--- ")
+
+
+if __name__ == "__main__":
+    # Build the initial tree
+    print("Initial Tree Structure:")
+    initial_tree = build_initial_tree()
+    print_tree_structure(initial_tree)
+    
+    print("\n" + "="*50)
+    print("Postorder traversal of initial tree:")
+    display_postorder(initial_tree)
+    print()
+    
+    print("\n" + "="*50)
+    print("Inserting node with value 6 using Preorder-DFS traversal...")
+    tree_with_6 = build_initial_tree()  # Rebuild to keep original
+    tree_with_6 = insert_preorder_complete(tree_with_6, 6)
+    
+    print("\nTree Structure after inserting 6:")
+    print_tree_structure(tree_with_6)
+    
+    print("\n" + "="*50)
+    print("Postorder traversal after insertion:")
+    display_postorder(tree_with_6)
+    print()
+    
+    print("\n" + "="*50)
+    print("Final tree node values (level order view):")
+    
+    def print_level_order(root):
+        if root is None:
+            return
+        queue = [root]
+        while queue:
+            node = queue.pop(0)
+            print(node.value, end=" ")
+            if node.left:
+                queue.append(node.left)
+            if node.right:
+                queue.append(node.right)
+    
+    print_level_order(tree_with_6)
+    print()
